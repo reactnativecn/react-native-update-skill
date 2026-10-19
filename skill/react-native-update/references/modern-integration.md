@@ -12,6 +12,12 @@ The OS can purge tvOS Caches. Test a Release build with the update cache present
 
 [SDK 10.58.1](https://github.com/reactnativecn/react-native-update/releases/tag/v10.58.1) fixes RN 0.87 TypeScript failures involving `AbortSignal`, timer callback types, and `global`. The package distributes TypeScript source, so `skipLibCheck` does not hide these source errors. Upgrading **10.58.0 -> 10.58.1** alone needs no native rebuild; upgrading from an older binary to obtain 10.58.0's native features still does. The release reports type checks on RN 0.87.1, react-native-tvos 0.87.1-1, and an Expo SDK 58 preview; do not present that preview as a stable Expo release.
 
+## React Native 0.88 and the iOS UIScene life cycle
+
+[React Native 0.88](https://reactnative.dev/blog/2026/10/19/react-native-0.88) has no user-facing breaking changes, but its iOS template moves the React Native entry point from `AppDelegate` to a `SceneDelegate` (`RCTDefaultReactNativeFactoryDelegate` + `UIWindowSceneDelegate`) started with `startReactNativeWithModuleName:inWindow:connectionOptions:`, and adds `UIApplicationSceneManifest` to `Info.plist`. Apple requires the UIScene life cycle for apps built with the iOS 27 SDK; the AppDelegate path keeps working on older SDKs. React Native 0.88 supports a single scene only, so keep `UIApplicationSupportsMultipleScenes` false.
+
+For react-native-update, the only integration point that moves is the `bundleURL()` override: keep the DEBUG branch and return `RCTPushy.bundleURL()` in Release from the class passed to `RCTReactNativeFactory` (the `SceneDelegate` in the 0.88 template). Forward scene URLs and user activities with `RCTLinkingManager.scene(_:openURLContexts:)` / `RCTLinkingManager.scene(_:continue:)`; the factory forwards the launch URL from `connectionOptions` to `Linking.getInitialURL()`, which the provider's test-channel deep link reads. No SDK-side native change is needed for the scene path. Verify with a Release build that the app loads the downloaded bundle after a restart; a Debug build cannot show this. Objective-C apps can follow the [testHotUpdate example](https://github.com/reactnativecn/react-native-update/blob/master/Example/testHotUpdate/ios/AwesomeProject/AppDelegate.mm).
+
 ## Error metadata and source-map identity
 
 The following API and field shapes are verified in [10.58.1 metadata.ts](https://github.com/reactnativecn/react-native-update/blob/v10.58.1/src/metadata.ts), not asserted to have first appeared in that version. Check the installed package's exports before adding imports to an older app.

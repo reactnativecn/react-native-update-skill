@@ -234,6 +234,7 @@ For detailed error handling on v10.46.0+, use stable `UpdateError.code` values a
   - Swift: `import react_native_update`
 - In release mode, use `RCTPushy.bundleURL()` for the bundle URL.
 - For RN >= 0.74, update `bundleURL`.
+- RN 0.88+ templates (UIScene life cycle, required for apps built with the iOS 27 SDK) start React Native from `SceneDelegate.swift`, a `RCTDefaultReactNativeFactoryDelegate` subclass; override `bundleURL()` there. For RN 0.79-0.87 Swift templates it is in the `ReactNativeDelegate` class inside `AppDelegate.swift`. When an upgrade moves the entry point to `SceneDelegate`, move the `RCTPushy.bundleURL()` override with it: a leftover override on a delegate the factory no longer uses silently ships the embedded bundle.
 - For RN < 0.74, update `sourceURLForBridge`.
 - Keep DEBUG bundle behavior unchanged.
 - In mixed native/RN apps, initialize the bridge with a delegate and then create the root view with `initWithBridge`; do not pass a fixed release `bundleURL` directly to the root view.

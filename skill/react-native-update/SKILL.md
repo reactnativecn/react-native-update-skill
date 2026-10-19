@@ -26,10 +26,10 @@ Prioritize copy-paste-safe steps, smallest viable changes, and explicit verifica
 
 ## Workflow
 1. Detect app root, package manager, installed React Native/Expo/react-native-update versions, global CLI version, service, and target platforms (`ios`, `android`, `harmony`; Apple TV uses `ios`).
-2. Read `references/integration-playbook.md` before giving or applying steps. Also read `references/modern-integration.md` for tvOS, RN 0.87, metadata/source maps, noninteractive publishing, and Hermes-base diagnostics.
+2. Read `references/integration-playbook.md` before giving or applying steps. Also read `references/modern-integration.md` for tvOS, RN 0.87, RN 0.88 SceneDelegate, metadata/source maps, noninteractive publishing, and Hermes-base diagnostics.
 3. Install `react-native-update` in the app and install `react-native-update-cli` globally. Invoke `pushy` or `cresc` directly; do not switch the workflow to a project-local CLI or `npx`.
 4. Configure native bundle loading for the detected platform and app shape:
-   - iOS/tvOS `RCTPushy.bundleURL()` or Expo auto integration.
+   - iOS/tvOS `RCTPushy.bundleURL()` or Expo auto integration. On RN 0.88+ templates the `bundleURL()` override lives in `SceneDelegate`, not `AppDelegate`.
    - Android `UpdateContext.getBundleUrl(...)` through `ReactHost`, `ReactNativeHost`, or custom instance manager.
    - Harmony package/provider/bundle-provider wiring.
    - Brownfield runtime hook instead of changing host inheritance.
