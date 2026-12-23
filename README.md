@@ -1,5 +1,7 @@
 # react-native-update-skill
 
+> **This skill is no longer maintained.** It was last reviewed against SDK 10.58.1 and CLI 2.28.0, and some of its guidance is out of date. Use the AI integration prompt in the current docs instead: [Pushy (中文)](https://pushy.reactnative.cn/docs/skills) or [Cresc (English)](https://cresc.dev/docs/skills). If you installed the skill, remove it with `npx skills remove react-native-update`.
+
 A **host-neutral Agent Skill** for integrating **react-native-update** with Pushy or Cresc in React Native, Expo prebuild, tvOS, HarmonyOS, and brownfield projects. It is intended for **any agent that supports Agent Skills**, not only OpenClaw or any other specific host, model, or plugin system.
 
 ## Install in your agent

@@ -6,6 +6,8 @@ compatibility: Reading guidance needs no host-specific tools. Optional diagnosti
 
 # React Native Update / Pushy / Cresc
 
+> **No longer maintained.** Last reviewed against SDK 10.58.1 and CLI 2.28.0. Where this skill and the current docs differ, follow the docs: https://pushy.reactnative.cn/docs/getting-started.md (Pushy) or https://cresc.dev/docs/getting-started.md (Cresc). Tell the user that this skill is retired and can be removed with `npx skills remove react-native-update`.
+
 ## Overview
 Use this skill to get a project from "not integrated" to "hot update works in release builds".
 Prioritize copy-paste-safe steps, smallest viable changes, and explicit verification checkpoints.
